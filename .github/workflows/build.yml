@@ -1,0 +1,67 @@
+name: STANDOFF 3 — check & build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: 3.5.2
+
+jobs:
+  check:
+    name: Проверка проекта (Godot 3.5.2)
+    runs-on: ubuntu-22.04
+    container:
+      image: barichello/godot-ci:3.5.2
+      env:
+        XDG_DATA_HOME: /root/.local/share
+        XDG_CONFIG_HOME: /root/.config
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Проверка структуры
+        run: |
+          set -e
+          for d in scenes scripts shaders assets export tools; do
+            test -d "$d" || { echo "missing folder: $d"; exit 1; }
+          done
+          test -f scenes/main.tscn
+          test -f scripts/main.gd
+          test -f project.godot
+          test -f export_presets.cfg
+          test -f shaders/MenuShine.gdshader
+          test -f shaders/HeatHaze.gdshader
+          test -f shaders/ColdFog.gdshader
+          test -f README.md
+          echo "structure OK"
+
+      - name: Запуск Smoke-теста
+        run: |
+          timeout 120 godot --headless -s tools/smoke_test.gd 2>&1 | tee smoke.log
+          ! grep -q "SCRIPT ERROR" smoke.log
+          grep -q "SMOKE RESULT: OK" smoke.log
+
+      - name: Сборка Windows EXE
+        run: |
+          mkdir -p export
+          timeout 180 godot --headless --export "Windows Desktop" "$(pwd)/export/STANDOFF3.exe" 2>&1 | tee export.log
+          test -s export/STANDOFF3.exe
+          test "$(stat -c%s export/STANDOFF3.exe)" -gt 5000000
+          file export/STANDOFF3.exe || true
+          ls -la export
+
+      - name: Артефакт сборки (без публикации релиза)
+        uses: actions/upload-artifact@v4
+        with:
+          name: STANDOFF3-windows
+          path: export/STANDOFF3.exe
+          if-no-files-found: error
