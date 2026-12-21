@@ -794,7 +794,7 @@ func draw_match():
 			ac = Color(0.42, 0.86, 0.56)
 		draw_circle(a["pos"] + Vector2(0, 4), 18, Color(0, 0, 0, 0.22))
 		draw_circle(a["pos"], 16, ac)
-		draw_circle(a["pos"], 16, ink(), false, 2.0)
+		draw_arc(a["pos"], 16, 0, TAU, 20, ink(), 2.0, true)
 		var aim = Vector2(cos(a["aim"]), sin(a["aim"])) * 26
 		draw_line(a["pos"], a["pos"] + aim, ink(), 4.0, true)
 		if a["bomb"]:
