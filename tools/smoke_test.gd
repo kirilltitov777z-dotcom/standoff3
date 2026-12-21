@@ -1,5 +1,8 @@
 extends SceneTree
 
+const MapsData = preload("res://scripts/maps.gd")
+const ShopData = preload("res://scripts/shop.gd")
+
 # Дымовой тест STANDOFF 3 для CI.
 # Запуск: godot --headless -s tools/smoke_test.gd
 
@@ -40,6 +43,10 @@ func run():
 	check(g.skins.size() == 4, "four procedural skins")
 	check(g.buy_items.size() == 9, "buy menu items")
 	check(g.font_ok, "font imported")
+	check(g.bots_ai != null, "bots AI script attached")
+	check(g.bots_ai.host == g, "bots AI host bound")
+	check(MapsData.build().size() == 2, "maps module")
+	check(ShopData.items().size() == 9, "shop module")
 
 	g.start_match(true)
 	yield(self, "idle_frame")

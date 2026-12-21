@@ -8,6 +8,11 @@ enum SC { MENU, MATCH, BUY, KNIVES, SKINS, CUSTOM, SETTINGS, LAN, PAUSE, RESULT 
 const VERSION = "v0.1.0"
 const PORT = 7766
 
+const MapsData = preload("res://scripts/maps.gd")
+const ShopData = preload("res://scripts/shop.gd")
+const DrawTools = preload("res://scripts/draw_tools.gd")
+const BotsAI = preload("res://scripts/bots.gd")
+
 var screen = SC.MENU
 var return_screen = SC.MENU
 var vp = Vector2(1280, 720)
@@ -16,6 +21,7 @@ var cam = Vector2(0, 0)
 var shake = 0.0
 var clock = 0.0
 var font_ok = false
+var bots_ai = null
 var fonts = {}
 
 var hover = -1
@@ -73,6 +79,9 @@ func _ready():
 	var f = File.new()
 	font_ok = f.file_exists("res://assets/DejaVuSans.ttf")
 	randomize()
+	bots_ai = BotsAI.new()
+	add_child(bots_ai)
+	bots_ai.host = self
 	build_maps()
 	build_items()
 	build_layout()
@@ -116,111 +125,27 @@ func sand():
 
 
 func rr(x, y, w, h, rad, col):
-	var r = min(rad, min(w * 0.5, h * 0.5))
-	draw_rect(Rect2(x + r, y, w - r * 2.0, h), col)
-	draw_rect(Rect2(x, y + r, w, h - r * 2.0), col)
-	draw_circle(Vector2(x + r, y + r), r, col)
-	draw_circle(Vector2(x + w - r, y + r), r, col)
-	draw_circle(Vector2(x + r, y + h - r), r, col)
-	draw_circle(Vector2(x + w - r, y + h - r), r, col)
+	DrawTools.rr(self, x, y, w, h, rad, col)
 
 
 func cbox(x, y, w, h, rad, fill, border):
-	rr(x - 4, y - 4, w + 8, h + 8, rad + 4, border)
-	rr(x, y, w, h, rad, fill)
+	DrawTools.cbox(self, x, y, w, h, rad, fill, border)
 
 
 func star(x, y, radius, points, col):
-	var v = PoolVector2Array()
-	for i in range(points * 2):
-		var a = -PI * 0.5 + float(i) * PI / float(points)
-		var r = radius if i % 2 == 0 else radius * 0.45
-		v.append(Vector2(x + cos(a) * r, y + sin(a) * r))
-	draw_polygon(v, PoolColorArray([col]))
+	DrawTools.star(self, x, y, radius, points, col)
 
 
 # ---------------- карты (оригинальная геометрия) ----------------
 
 func build_maps():
-	# t: 0 = сплошная стена, 1 = ящик, 2 = низкое укрытие, 3 = арка/колонна
-	map_list = [
-		{
-			"name": "ПЕСЧАНЫЙ ДВОР",
-			"sub": "ДЛИННЫЙ ПРОХОД · ЖАРКАЯ ДЫМКА",
-			"theme": "desert",
-			"size": Vector2(1760, 1240),
-			"a": Vector2(1480, 250),
-			"b": Vector2(280, 1010),
-			"spawn0": Vector2(120, 620),
-			"spawn1": Vector2(1640, 620),
-			"walls": [
-				[0, 0, 1760, 26, 0], [0, 1214, 1760, 26, 0], [0, 0, 26, 1240, 0], [1734, 0, 26, 1240, 0],
-				[130, 130, 300, 46, 0], [130, 176, 46, 250, 0], [384, 176, 46, 250, 0],
-				[120, 470, 310, 44, 0], [120, 514, 44, 190, 0], [386, 514, 44, 190, 0],
-				[520, 60, 50, 470, 0], [520, 60, 420, 50, 0], [890, 60, 50, 300, 0],
-				[520, 840, 50, 340, 0], [520, 1130, 470, 50, 0], [940, 1000, 50, 180, 0],
-				[1080, 120, 520, 46, 0], [1554, 166, 46, 260, 0], [1110, 420, 480, 46, 0],
-				[1110, 466, 46, 220, 0], [1544, 466, 46, 220, 0],
-				[660, 560, 150, 120, 1], [840, 600, 120, 90, 1], [1040, 520, 110, 130, 1],
-				[700, 760, 180, 90, 1], [980, 780, 120, 100, 1], [1250, 700, 140, 90, 1],
-				[370, 700, 110, 80, 2], [1350, 880, 120, 80, 2], [1240, 320, 100, 70, 2],
-				[790, 360, 70, 140, 3], [800, 920, 90, 130, 3]
-			],
-			"wp": [Vector2(120, 620), Vector2(430, 620), Vector2(600, 500), Vector2(790, 500),
-				Vector2(1000, 500), Vector2(1160, 300), Vector2(1480, 250), Vector2(700, 900),
-				Vector2(430, 1000), Vector2(280, 1010), Vector2(1640, 620), Vector2(1300, 620)]
-		},
-		{
-			"name": "КАМЕННЫЙ ГОРОД",
-			"sub": "УЗКИЕ УЛИЦЫ · ХОЛОДНЫЙ СВЕТ",
-			"theme": "stone",
-			"size": Vector2(1680, 1300),
-			"a": Vector2(300, 270),
-			"b": Vector2(1400, 1050),
-			"spawn0": Vector2(130, 1180),
-			"spawn1": Vector2(1550, 130),
-			"walls": [
-				[0, 0, 1680, 26, 0], [0, 1274, 1680, 26, 0], [0, 0, 26, 1300, 0], [1654, 0, 26, 1300, 0],
-				[80, 80, 330, 50, 0], [80, 130, 50, 300, 0], [360, 130, 50, 220, 0],
-				[80, 500, 300, 50, 0], [80, 550, 50, 260, 0], [330, 550, 50, 260, 0],
-				[560, 60, 60, 420, 0], [620, 60, 340, 60, 0], [900, 60, 60, 260, 0],
-				[560, 800, 60, 440, 0], [620, 1180, 360, 60, 0], [980, 900, 60, 340, 0],
-				[1120, 120, 460, 60, 0], [1530, 180, 60, 300, 0], [1120, 540, 60, 220, 0],
-				[1180, 540, 410, 60, 0], [1180, 600, 60, 250, 0],
-				[420, 430, 140, 90, 1], [690, 520, 120, 100, 1], [1000, 430, 110, 90, 1],
-				[720, 780, 170, 90, 1], [1050, 700, 120, 110, 1], [1230, 900, 150, 100, 1],
-				[410, 900, 100, 80, 2], [1360, 400, 120, 70, 2], [860, 300, 90, 130, 3]
-			],
-			"wp": [Vector2(130, 1180), Vector2(420, 1050), Vector2(600, 850), Vector2(800, 700),
-				Vector2(1050, 600), Vector2(1250, 300), Vector2(1400, 1050), Vector2(500, 300),
-				Vector2(300, 270), Vector2(1550, 130), Vector2(1300, 180), Vector2(900, 1050)]
-		}
-	]
+	map_list = MapsData.build()
 
 
 func build_items():
-	buy_items = [
-		{"n": "ПИСТОЛЕТ", "p": 200, "dmg": 26, "rate": 0.22, "mag": 15, "kind": 0},
-		{"n": "СМГ", "p": 1250, "dmg": 19, "rate": 0.09, "mag": 30, "kind": 1},
-		{"n": "ВИНТОВКА", "p": 2700, "dmg": 34, "rate": 0.11, "mag": 30, "kind": 2},
-		{"n": "AWP", "p": 4750, "dmg": 95, "rate": 1.15, "mag": 5, "kind": 3},
-		{"n": "БРОНЯ", "p": 650, "kind": 4},
-		{"n": "ШЛЕМ", "p": 350, "kind": 5},
-		{"n": "ГРАНАТА", "p": 300, "kind": 6},
-		{"n": "ДЫМ", "p": 300, "kind": 7},
-		{"n": "ФЛЕШКА", "p": 200, "kind": 8}
-	]
-	knives = [
-		{"n": "КИНЖАЛ", "p": 0}, {"n": "МАЧЕТЕ", "p": 900},
-		{"n": "БАБОЧКА", "p": 1400}, {"n": "ШТЫК", "p": 700},
-		{"n": "ТОПОРИК", "p": 1100}, {"n": "КАТАНА", "p": 2200}
-	]
-	skins = [
-		{"n": "ПЕСОК", "r": "ОБЫЧНЫЙ", "a": Color(0.84, 0.76, 0.58), "b": Color(0.45, 0.38, 0.27)},
-		{"n": "КАМУФЛЯЖ", "r": "ПРОМО", "a": Color(0.38, 0.45, 0.30), "b": Color(0.22, 0.27, 0.18)},
-		{"n": "НОЧЬ", "r": "РЕДКИЙ", "a": Color(0.16, 0.19, 0.28), "b": Color(0.06, 0.08, 0.13)},
-		{"n": "ЛЁД", "r": "МИФ", "a": Color(0.62, 0.76, 0.86), "b": Color(0.34, 0.48, 0.60)}
-	]
+	buy_items = ShopData.items()
+	knives = ShopData.knives()
+	skins = ShopData.skins()
 
 
 func load_cfg():
@@ -448,37 +373,8 @@ func add_feed(s):
 
 
 func update_bots(delta):
-	var m = map_list[map_index]
-	var diff = float(settings["bots"])
-	for a in actors:
-		if not a["alive"] or not a["bot"]:
-			continue
-		a["cd"] = max(0.0, a["cd"] - delta)
-		if a["reload"] > 0.0:
-			a["reload"] -= delta
-			if a["reload"] <= 0.0:
-				a["ammo"] = buy_items[a["weapon"]]["mag"]
-				a["reserve"] -= 1
-		a["think"] -= delta
-		var enemy = nearest_enemy(a)
-		if enemy != null:
-			var d = a["pos"].distance_to(enemy["pos"])
-			a["aim"] = (enemy["pos"] - a["pos"]).angle()
-			if d < 640 and a["think"] <= 0.0:
-				shoot(a, enemy)
-				a["think"] = (0.9 - diff * 0.2) + randf() * 0.6
-			if d < 180 and a["weapon"] != 3:
-				move_actor(a, -(enemy["pos"] - a["pos"]).normalized() * 60.0 * delta)
-			continue
-		if a["think"] <= 0.0:
-			a["think"] = 0.7 + randf()
-			a["wp"] = (a["wp"] + 1 + int(randf() * 3.0)) % m["wp"].size()
-		var goal = m["wp"][a["wp"]]
-		if a["bomb"] and bomb_state == 0:
-			goal = m["a"] if a["team"] == 1 else m["b"]
-		var dir = (goal - a["pos"]).normalized()
-		a["aim"] = dir.angle()
-		move_actor(a, dir * (62.0 + diff * 18.0) * delta)
+	if bots_ai != null:
+		bots_ai.update(delta)
 
 
 func update_bomb(delta):

@@ -44,6 +44,21 @@ jobs:
           test -f README.md
           echo "structure OK"
 
+      - name: Настройка Godot (SDK + keystore для Android)
+        run: |
+          set -e
+          mkdir -p /root/.config/godot /root/.local/share/godot
+          cat > /root/.config/godot/editor_settings-3.tres <<'EOF'
+          [gd_resource type="EditorSettings" format=2]
+
+          [resource]
+          export/android/android_sdk_path = "/usr/lib/android-sdk"
+          export/android/debug_keystore = "/root/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          EOF
+          godot --version || true
+
       - name: Запуск Smoke-теста
         run: |
           timeout 120 godot --headless -s tools/smoke_test.gd 2>&1 | tee smoke.log
@@ -59,9 +74,26 @@ jobs:
           file export/STANDOFF3.exe || true
           ls -la export
 
-      - name: Артефакт сборки (без публикации релиза)
+      - name: Сборка Android APK
+        run: |
+          mkdir -p export
+          timeout 180 godot --headless --export-debug "Android" "$(pwd)/export/STANDOFF3.apk" 2>&1 | tee apk.log
+          test -s export/STANDOFF3.apk
+          test "$(stat -c%s export/STANDOFF3.apk)" -gt 5000000
+          unzip -l export/STANDOFF3.apk | tail -8
+          /usr/lib/android-sdk/build-tools/33.0.2/apksigner verify --verbose export/STANDOFF3.apk | head -6
+          ls -la export
+
+      - name: Артефакт Windows
         uses: actions/upload-artifact@v4
         with:
           name: STANDOFF3-windows
           path: export/STANDOFF3.exe
+          if-no-files-found: error
+
+      - name: Артефакт Android (телефон)
+        uses: actions/upload-artifact@v4
+        with:
+          name: STANDOFF3-android
+          path: export/STANDOFF3.apk
           if-no-files-found: error

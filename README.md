@@ -27,18 +27,22 @@
 2. Открой `project.godot` через Импорт.
 3. F5 или запусти `scenes/main.tscn`.
 
-Готовую сборку Windows делает GitHub Actions (артефакт `STANDOFF3-windows`). Релиз не публикуется автоматически.
+Готовые сборки делает GitHub Actions: артефакты `STANDOFF3-windows` (exe) и `STANDOFF3-android` (apk). Релиз не публикуется автоматически. APK ставь на телефон с разрешением «неизвестные источники», ориентация — ландшафт.
 
 ## Структура
 
 ```
 scenes/main.tscn        — одна сцена: Node2D + main.gd
-scripts/main.gd         — весь код: меню, матч, боты, LAN, UI, _draw
+scripts/main.gd         — оркестратор: экран, ввод, цикл, отрисовка
+scripts/maps.gd         — данные двух оригинальных карт
+scripts/shop.gd         — закупка, ножи, скины
+scripts/draw_tools.gd   — общие примитивы _draw
+scripts/bots.gd         — ИИ ботов 5 на 5
+assets/                 — DejaVuSans.ttf и иконки
 shaders/                — MenuShine, HeatHaze, ColdFog
-assets/DejaVuSans.ttf   — шрифт с кириллицей
-export/                 — сюда падает exe
+export/                 — exe и apk
 tools/smoke_test.gd     — headless-тест для CI
-.github/workflows/build.yml — проверка структуры, smoke-тест, сборка Windows
+.github/workflows/build.yml — проверка, smoke, сборка Windows и Android, без релиза
 ```
 
 ## Технические ограничения
