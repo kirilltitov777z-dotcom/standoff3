@@ -97,7 +97,14 @@ func F(sz):
 
 
 func txt(pos, s, sz, col, align_mode):
-	draw_string(F(sz), pos, str(s), align_mode, 0, -1, sz, col)
+	var str_s = str(s)
+	var f = F(sz)
+	var x = pos.x
+	if align_mode == 1:
+		x -= f.get_string_size(str_s).x * 0.5
+	elif align_mode == 2:
+		x -= f.get_string_size(str_s).x
+	draw_string(f, Vector2(x, pos.y), str_s, col)
 
 
 func ink():
