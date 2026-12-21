@@ -96,7 +96,7 @@ func F(sz):
 	return f
 
 
-func txt(pos, s, sz, col, align_mode):
+func txt(pos, s, sz, col, align_mode=0):
 	var str_s = str(s)
 	var f = F(sz)
 	var x = pos.x
