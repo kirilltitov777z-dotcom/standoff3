@@ -1,4 +1,4 @@
-extends RefCounted
+extends Reference
 
 static func items():
 	return [

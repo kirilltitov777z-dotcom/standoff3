@@ -1,4 +1,4 @@
-extends RefCounted
+extends Reference
 
 # Оригинальные карты. t: 0=стена, 1=ящик, 2=укрытие, 3=колонна.
 

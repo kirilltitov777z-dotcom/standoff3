@@ -1,4 +1,4 @@
-extends RefCounted
+extends Reference
 
 # Общие примитивы отрисовки. Вызываются из main.gd через DrawTools.
 # Никаких текстур — только draw_rect / draw_circle / draw_polygon.
