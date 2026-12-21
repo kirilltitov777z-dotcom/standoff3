@@ -39,7 +39,7 @@ func run():
 	check(g.knives.size() == 6, "six knives")
 	check(g.skins.size() == 4, "four procedural skins")
 	check(g.buy_items.size() == 9, "buy menu items")
-	check(g.has_font, "font imported")
+	check(g.font_ok, "font imported")
 
 	g.start_match(true)
 	yield(self, "idle_frame")
