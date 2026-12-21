@@ -333,7 +333,7 @@ func start_round():
 	defuse_progress = 0.0
 	round_msg = "РАУНД " + str(round_no)
 	round_msg_t = 2.0
-	cam = player["pos"].copy()
+	cam = player["pos"]
 	screen = SC.MATCH
 
 
@@ -438,7 +438,7 @@ func burst_pos(p, col, n):
 	for i in range(n):
 		var a = randf() * TAU
 		var sp = 40.0 + randf() * 120.0
-		particles.append({"p": p.copy(), "v": Vector2(cos(a), sin(a)) * sp, "t": 0.0, "life": 0.35 + randf() * 0.4, "c": col})
+		particles.append({"p": p, "v": Vector2(cos(a), sin(a)) * sp, "t": 0.0, "life": 0.35 + randf() * 0.4, "c": col})
 
 
 func add_feed(s):
@@ -491,7 +491,7 @@ func update_bomb(delta):
 			plant_progress += delta
 			if plant_progress >= 3.0:
 				bomb_state = 2
-				bomb_pos = player["pos"].copy()
+				bomb_pos = player["pos"]
 				bomb_timer = 42.0
 				player["bomb"] = false
 				round_msg = "БОМБА УСТАНОВЛЕНА"
@@ -511,7 +511,7 @@ func update_bomb(delta):
 				plant_progress += delta * 0.6
 				if plant_progress >= 3.0:
 					bomb_state = 2
-					bomb_pos = a["pos"].copy()
+					bomb_pos = a["pos"]
 					bomb_timer = 42.0
 					a["bomb"] = false
 		if bomb_state == 2 and a["team"] == 0 and a["pos"].distance_to(bomb_pos) < 70:
