@@ -38,9 +38,10 @@ func run() -> void:
 	check(Maps3D.MAPS[1]["walls"].size() > 25, "stone geometry")
 	check(load("res://entities/player/player.tscn") != null, "FPS template player")
 	check(load("res://scenes/bot_3d.tscn") != null, "3D bot")
-	check(WeaponDatabase.get_weapon("ak47") != null, "modular AK47 resource")
-	check(WeaponDatabase.get_weapon("pistol") != null, "modular pistol resource")
-	check(Constants.PLAYER_SPEED > 0.0, "state-driven player constants")
+	var wdb = root.get_node("WeaponDatabase")
+	check(wdb.get_weapon("ak47") != null, "modular AK47 resource")
+	check(wdb.get_weapon("pistol") != null, "modular pistol resource")
+	check((root.get_node("Constants") as Node).get("PLAYER_SPEED") > 0.0, "state-driven player constants")
 	check(g.screen == g.SC.MENU, "starts in menu")
 
 	var m = Maps3D.new().build_map(0)
@@ -54,7 +55,7 @@ func run() -> void:
 	await process_frame
 	check(g.screen == g.SC.MATCH, "match started")
 	check(g.bots.size() == 9, "5v5 with bots")
-	check(Global.player != null, "template player spawned")
+	check((root.get_node("Global") as Node).get("player") != null, "template player spawned")
 	check(g.player_node.WEAPON_CONTROLLER.WEAPON_TYPE.name == &"ak47", "AK47 equipped")
 	g.buy_item("awp")
 	check(g.player_node.WEAPON_CONTROLLER.WEAPON_TYPE.name == &"awp", "modular weapon swap")

@@ -106,17 +106,17 @@ func find_enemy() -> Node:
 func _shoot_at(enemy: Node) -> void:
 	fire_cd = 0.45 + randf() * 0.45 / difficulty
 	var origin := global_position + Vector3(0, 1.35, 0)
-	var aim := enemy.global_position + Vector3(0, 1.1, 0)
+	var aim: Vector3 = (enemy as Node3D).global_position + Vector3(0, 1.1, 0)
 	var spread := clampf(origin.distance_to(aim) / 45.0, 0.02, 0.18) * (1.4 - difficulty * 0.35)
-	var dir := (aim - origin).normalized()
+	var dir: Vector3 = (aim - origin).normalized()
 	dir += Vector3(randf_range(-spread, spread), randf_range(-spread, spread) * 0.5, randf_range(-spread, spread))
 	dir = dir.normalized()
-	var end := origin + dir * 60.0
+	var end: Vector3 = origin + dir * 60.0
 	var space := get_world_3d().direct_space_state
 	var q := PhysicsRayQueryParameters3D.create(origin, end, 3)
 	q.exclude = [self]
 	var hit := space.intersect_ray(q)
-	var hit_pos := hit.get("position", end)
+	var hit_pos: Vector3 = hit.get("position", end)
 	# трассер
 	var tracer := get_tree().root.get_node_or_null("STANDOFFTracers")
 	if tracer != null:
@@ -126,7 +126,7 @@ func _shoot_at(enemy: Node) -> void:
 		var cur: Node = col
 		while cur != null:
 			if cur.has_method("take_dammage"):
-				var part := "torso" if (col is Area3D and str(col.name).to_lower().contains("head")) else "torso"
+				var part: String = "head" if (col is Area3D and str(col.name).to_lower().contains("head")) else "torso"
 				cur.take_dammage(part, 10.0 + difficulty * 5.0)
 				break
 			cur = cur.get_parent()
@@ -147,10 +147,11 @@ func _physics_process(delta: float) -> void:
 
 	var move_dir := Vector3.ZERO
 	if target_node != null and is_instance_valid(target_node):
-		var to := target_node.global_position - global_position
+		var to: Vector3 = (target_node as Node3D).global_position - global_position
 		to.y = 0.0
-		var d := to.length()
-		look_at(Vector3(target_node.global_position.x, global_position.y, target_node.global_position.z), Vector3.UP)
+		var d: float = to.length()
+		var tp: Vector3 = (target_node as Node3D).global_position
+		look_at(Vector3(tp.x, global_position.y, tp.z), Vector3.UP)
 		if d > 12.0:
 			move_dir = to.normalized()
 		if fire_cd <= 0.0 and d < 35.0:
