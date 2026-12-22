@@ -52,6 +52,8 @@ func _shoot() -> void:
 	print(collider)
 	
 	if collider:
+		for g in get_tree().get_nodes_in_group("standoff_game"):
+			g.hit_marker = 0.2
 		_display_bullet_hole(hit.get("position"), hit.get("normal"))
 		print("collider: ", collider.name)
 	

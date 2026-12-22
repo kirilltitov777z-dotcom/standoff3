@@ -144,6 +144,14 @@ func build_map(map_idx: int) -> Node3D:
 	var d: float = m["size"].y * S
 	add_box(root, Vector3(w * 0.5, -0.2, d * 0.5), Vector3(w, 0.4, d), floor_mat, 3)
 
+	var trim_mat := StandardMaterial3D.new()
+	trim_mat.albedo_color = Color(0.30, 0.28, 0.23) if desert else Color(0.28, 0.31, 0.33)
+	trim_mat.roughness = 0.9
+	var band_mat := StandardMaterial3D.new()
+	band_mat.albedo_color = Color(0.22, 0.20, 0.17)
+	band_mat.roughness = 0.6
+	band_mat.metallic = 0.5
+
 	for wall in m["walls"]:
 		var t: int = wall[4]
 		var cx: float = (wall[0] + wall[2] * 0.5) * S
@@ -153,11 +161,28 @@ func build_map(map_idx: int) -> Node3D:
 		var h: float = 3.4 if t == 0 or t == 3 else (1.65 if t == 1 else 0.95)
 		var mat := wall_mat if (t == 0 or t == 3) else (crate_mat if t == 1 else cover_mat)
 		add_box(root, Vector3(cx, h * 0.5, cz), Vector3(sx, h, sz), mat, 3)
+		if t == 0 or t == 3:
+			# карниз / верхний бордюр для объёма
+			add_box(root, Vector3(cx, h + 0.09, cz), Vector3(sx + 0.16, 0.18, sz + 0.16), trim_mat, 0)
+		elif t == 1:
+			# металлические уголки ящика
+			add_box(root, Vector3(cx, h + 0.03, cz), Vector3(sx + 0.06, 0.06, 0.10), band_mat, 0)
+			add_box(root, Vector3(cx, h + 0.03, cz), Vector3(0.10, 0.06, sz + 0.06), band_mat, 0)
 
-	# Метки точек A и B
+	# центральная арка-перемычка (ориентир на карте)
+	var arch_x: float = 35.0 if desert else 34.0
+	var arch_z: float = 24.5 if desert else 26.0
+	add_box(root, Vector3(arch_x, 3.25, arch_z), Vector3(2.2, 0.9, 8.5), trim_mat, 0)
+
+	# Метки точек A и B + спавны команд
 	var site_mat := StandardMaterial3D.new()
-	site_mat.albedo_color = Color(0.85, 0.22, 0.16, 0.55)
+	site_mat.albedo_color = Color(0.85, 0.22, 0.16, 0.42)
 	site_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var ring_mat := StandardMaterial3D.new()
+	ring_mat.albedo_color = Color(1.0, 0.30, 0.20)
+	ring_mat.emission_enabled = true
+	ring_mat.emission = Color(0.9, 0.20, 0.14)
+	ring_mat.emission_energy_multiplier = 1.2
 	for key in ["a", "b"]:
 		var pos := p2v(m[key])
 		var cyl := MeshInstance3D.new()
@@ -170,13 +195,38 @@ func build_map(map_idx: int) -> Node3D:
 		cyl.material_override = site_mat
 		cyl.position = pos + Vector3(0, 0.03, 0)
 		root.add_child(cyl)
+		var ring := MeshInstance3D.new()
+		var tm := TorusMesh.new()
+		tm.inner_radius = 2.25
+		tm.outer_radius = 2.4
+		tm.rings = 24
+		tm.ring_segments = 6
+		ring.mesh = tm
+		ring.material_override = ring_mat
+		ring.position = pos + Vector3(0, 0.06, 0)
+		root.add_child(ring)
 		var lbl := Label3D.new()
 		lbl.text = key.to_upper()
-		lbl.font_size = 64
-		lbl.modulate = Color(0.95, 0.35, 0.25)
+		lbl.font_size = 72
+		lbl.modulate = Color(0.98, 0.38, 0.26)
 		lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		lbl.position = pos + Vector3(0, 2.0, 0)
+		lbl.position = pos + Vector3(0, 2.3, 0)
 		root.add_child(lbl)
+	for skey in ["spawn0", "spawn1"]:
+		var spos := p2v(m[skey])
+		var pad := MeshInstance3D.new()
+		var pm := CylinderMesh.new()
+		pm.top_radius = 3.0
+		pm.bottom_radius = 3.0
+		pm.height = 0.02
+		pm.radial_segments = 20
+		pad.mesh = pm
+		var pmat := StandardMaterial3D.new()
+		pmat.albedo_color = Color(0.20, 0.48, 0.85, 0.45) if skey == "spawn0" else Color(0.85, 0.26, 0.20, 0.45)
+		pmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		pad.material_override = pmat
+		pad.position = spos + Vector3(0, 0.025, 0)
+		root.add_child(pad)
 
 	# Свет и атмосфера
 	var sun := DirectionalLight3D.new()
@@ -196,6 +246,9 @@ func build_map(map_idx: int) -> Node3D:
 	e.fog_enabled = true
 	e.fog_light_color = e.background_color
 	e.fog_density = 0.008 if desert else 0.012
+	e.fog_depth_enabled = true
+	e.fog_depth_begin = 16.0
+	e.fog_depth_end = 90.0 if desert else 70.0
 	env.environment = e
 	root.add_child(env)
 

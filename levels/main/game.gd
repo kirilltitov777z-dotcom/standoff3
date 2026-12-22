@@ -38,6 +38,13 @@ var preview_angle: float = 0.0
 var ui: Control = null
 var touch_look := Vector2.ZERO
 var touch_fire := false
+var damage_flash := 0.0
+var hit_marker := 0.0
+var touch_ids := {}
+var stick_l := Vector2.ZERO
+var stick_center := Vector2.ZERO
+var last_look_pos := Vector2.ZERO
+var show_touch: bool = false
 
 
 func _ready() -> void:
@@ -45,6 +52,8 @@ func _ready() -> void:
 	ui = $UILayer/UI
 	ui.game = self
 	ui.resize()
+	show_touch = OS.has_feature("touch")
+	add_to_group("standoff_game")
 	tracers = Node3D.new()
 	tracers.name = "STANDOFFTracers"
 	tracers.set_script(load("res://scripts/tracers.gd"))
@@ -58,6 +67,13 @@ func _ready() -> void:
 	if DisplayServer.get_name() != "headless" and not OS.has_feature("android"):
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func set_preview_map(idx: int) -> void:
+	if idx == map_idx or screen != SC.MENU:
+		return
+	map_idx = idx
+	_build_preview()
 
 
 func _build_preview() -> void:
@@ -135,9 +151,19 @@ func start_round() -> void:
 		add_child(b)
 		b.global_position = Maps3D.p2v(base) + Vector3(randf_range(-2.0, 2.0), 0.9, randf_range(-2.0, 2.0))
 		b.setup(team, wps, float(bot_diff), i == 8)
+		b.game_ref = self
 		b.add_to_group("standoff_bots")
 		bots.append(b)
 
+	damage_flash = 0.0
+	hit_marker = 0.0
+	stick_l = Vector2.ZERO
+	touch_look = Vector2.ZERO
+	GlobalInput.touch_move = Vector2.ZERO
+	GlobalInput.touch_fire = false
+	GlobalInput.touch_crouch = false
+	GlobalInput.touch_sprint = false
+	GlobalInput.touch_jump_held = false
 	round_time = 100.0
 	bomb_state = 0
 	bomb_timer = 0.0
@@ -183,7 +209,9 @@ func ui_action(i: int) -> void:
 				2:
 					bot_diff = (bot_diff + 1) % 3
 					ui.queue_redraw()
-				3: set_screen(SC.MENU)
+				3:
+					show_touch = not show_touch
+					ui.queue_redraw()
 				4: set_screen(SC.MENU)
 		SC.PAUSE:
 			if i == 0:
@@ -278,6 +306,8 @@ func _process(delta: float) -> void:
 		return
 	if round_msg_t > 0.0:
 		round_msg_t -= delta
+	damage_flash = maxf(0.0, damage_flash - delta * 1.6)
+	hit_marker = maxf(0.0, hit_marker - delta)
 	ui.queue_redraw()
 	if screen != SC.MATCH:
 		return
@@ -337,6 +367,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				set_screen(SC.BUY)
 			elif sc == KEY_TAB:
 				score_visible = true
+			elif sc >= KEY_1 and sc <= KEY_4:
+				buy_item(BUY_KEY[sc - KEY_1])
 			return
 		if screen == SC.BUY:
 			if sc == KEY_B or sc == KEY_ESCAPE:
@@ -361,9 +393,77 @@ func _unhandled_input(event: InputEvent) -> void:
 		score_visible = false
 	elif event is InputEventScreenTouch or event is InputEventScreenDrag:
 		if screen == SC.MATCH and player_node != null:
-			if event.position.x > ui.get_viewport_rect().size.x * 0.5:
-				touch_look = event.relative if event is InputEventScreenDrag else Vector2.ZERO
-				if event is InputEventScreenTouch and event.pressed:
-					touch_fire = true
-				elif event is InputEventScreenTouch and not event.pressed:
-					touch_fire = false
+			handle_touch_input(event)
+
+
+func touch_button_rects() -> Array:
+	var W := ui.W
+	var H := ui.H
+	return [
+		Rect2(W - 190, H - 230, 130, 130),  # ОГОНЬ
+		Rect2(W - 320, H - 170, 96, 96),    # ПЕРЕЗАРЯДКА
+		Rect2(W - 330, H - 285, 96, 86),    # ПРЫЖОК
+		Rect2(W - 445, H - 185, 96, 86),    # ПРИСЕД
+		Rect2(W - 120, 92, 96, 76),         # ЗАКУПКА
+		Rect2(W - 70, 10, 60, 60)           # ПАУЗА
+	]
+
+
+func handle_touch_input(event: InputEvent) -> void:
+	var p: Vector2 = event.position / ui.ui_scale
+	var rects := touch_button_rects()
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			for i in range(rects.size()):
+				if rects[i].has_point(p):
+					touch_ids[event.index] = i
+					match i:
+						0: GlobalInput.touch_fire = true
+						1: GlobalInput.touch_reload_pressed = true
+						2:
+							GlobalInput.touch_jump_pressed = true
+							GlobalInput.touch_jump_held = true
+						3: GlobalInput.touch_crouch = not GlobalInput.touch_crouch
+						4: set_screen(SC.BUY)
+						5: set_screen(SC.PAUSE)
+					return
+			if p.x < ui.W * 0.48:
+				touch_ids[event.index] = -1  # левый стик
+				stick_center = p
+				stick_l = Vector2.ZERO
+				GlobalInput.touch_move = Vector2.ZERO
+			else:
+				touch_ids[event.index] = -2  # обзор
+				last_look_pos = event.position
+		else:
+			var id = touch_ids.get(event.index, null)
+			if id == 0:
+				GlobalInput.touch_fire = false
+			elif id == 2:
+				GlobalInput.touch_jump_held = false
+			elif id == -1:
+				stick_l = Vector2.ZERO
+				GlobalInput.touch_move = Vector2.ZERO
+			touch_ids.erase(event.index)
+	elif event is InputEventScreenDrag:
+		var id = touch_ids.get(event.index, null)
+		if id == -1:
+			stick_l = (p - stick_center) / 85.0
+			if stick_l.length() > 1.0:
+				stick_l = stick_l.normalized()
+			GlobalInput.touch_move = stick_l
+			if stick_l.length() > 0.65:
+				GlobalInput.touch_sprint = true
+			else:
+				GlobalInput.touch_sprint = false
+		elif id == -2:
+			touch_look += event.position - last_look_pos
+			last_look_pos = event.position
+
+
+func _physics_process(_delta: float) -> void:
+	if screen == SC.MATCH and player_node != null and touch_look != Vector2.ZERO:
+		var sens: float = Settings.MOUSE_SENSITIVITY * 1.5
+		player_node.rotation_input = -touch_look.x * sens
+		player_node.tilt_input = -touch_look.y * sens
+		touch_look = Vector2.ZERO

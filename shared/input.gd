@@ -3,6 +3,11 @@ extends Node
 var interact_key: String
 var touch_move: Vector2 = Vector2.ZERO
 var touch_fire: bool = false
+var touch_crouch: bool = false
+var touch_sprint: bool = false
+var touch_jump_pressed: bool = false
+var touch_jump_held: bool = false
+var touch_reload_pressed: bool = false
 
 
 ## Get the key for the 'interact' action
@@ -44,15 +49,18 @@ func get_move_vector() -> Vector2:
 
 
 func is_jumping() -> bool:
+	if touch_jump_pressed:
+		touch_jump_pressed = false
+		return true
 	return Input.is_action_just_pressed("jump")
 
 
 func is_released_jump() -> bool:
-	return Input.is_action_just_released("jump")
+	return Input.is_action_just_released("jump") or (not touch_jump_held and touch_jump_pressed)
 
 
 func is_sprinting() -> bool:
-	return Input.is_action_pressed("sprint")
+	return Input.is_action_pressed("sprint") or touch_sprint
 
 
 func stop_sprinting() -> bool:
@@ -60,7 +68,7 @@ func stop_sprinting() -> bool:
 
 
 func is_crouching() -> bool:
-	return Input.is_action_pressed("crouch")
+	return Input.is_action_pressed("crouch") or touch_crouch
 
 
 func is_exiting() -> bool:
@@ -89,6 +97,9 @@ func is_aiming() -> bool:
 
 
 func is_reloading() -> bool:
+	if touch_reload_pressed:
+		touch_reload_pressed = false
+		return true
 	return Input.is_action_pressed("reload")
 
 

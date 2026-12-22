@@ -168,6 +168,14 @@ func draw_match_hud() -> void:
 		draw_line(Vector2(cx, cy - gap - 10), Vector2(cx, cy - gap), col, 2.0, true)
 		draw_line(Vector2(cx, cy + gap), Vector2(cx, cy + gap + 10), col, 2.0, true)
 		draw_circle(Vector2(cx, cy), 1.5, col)
+		if game.hit_marker > 0.0:
+			var hc := Color(1.0, 0.30, 0.22, clampf(game.hit_marker / 0.2, 0.0, 1.0))
+			for sgn in [-1.0, 1.0]:
+				draw_line(Vector2(cx + sgn * 7, cy - 7), Vector2(cx + sgn * 14, cy - 14), hc, 2.0, true)
+				draw_line(Vector2(cx + sgn * 7, cy + 7), Vector2(cx + sgn * 14, cy + 14), hc, 2.0, true)
+
+	if game.damage_flash > 0.0:
+		draw_rect(Rect2(0, 0, W, H), Color(0.75, 0.06, 0.05, game.damage_flash * 0.42))
 
 	if game.round_msg_t > 0.0:
 		txt(Vector2(W * 0.5, 200), game.round_msg, 42, Color(0.96, 0.90, 0.60), 1)
@@ -211,6 +219,29 @@ func draw_minimap(m: Dictionary) -> void:
 	if p != null:
 		draw_circle(Vector2(mx + p.global_position.x / Maps3D.S * sc, my + p.global_position.z / Maps3D.S * sc), 4.5, Color(0.45, 0.95, 0.55))
 
+	if game.show_touch:
+		draw_touch_controls()
+
+
+func draw_touch_controls() -> void:
+	var base := game.stick_center if game.stick_center != Vector2.ZERO else Vector2(150, H - 180)
+	var knob := base + game.stick_l * 62.0
+	draw_circle(base, 86, Color(0.05, 0.07, 0.08, 0.35))
+	draw_arc(base, 86, 0, TAU, 28, Color(0.85, 0.82, 0.66, 0.45), 2.0, true)
+	draw_circle(knob, 40, Color(0.85, 0.82, 0.66, 0.45))
+	draw_arc(knob, 40, 0, TAU, 20, Color(0.05, 0.06, 0.06, 0.8), 2.0, true)
+	var rects := game.touch_button_rects()
+	var labels := ["ОГОНЬ", "R", "ПРЫЖОК", "ПРИСЕД", "B", "II"]
+	var cols := [Color(0.90, 0.42, 0.32, 0.62), Color(0.48, 0.68, 0.88, 0.55),
+		Color(0.62, 0.85, 0.60, 0.55), Color(0.62, 0.85, 0.60, 0.55),
+		Color(0.90, 0.80, 0.45, 0.55), Color(0.40, 0.44, 0.46, 0.55)]
+	for i in range(rects.size()):
+		var r: Rect2 = rects[i]
+		var c: Color = cols[i]
+		draw_circle(r.center, minf(r.size.x, r.size.y) * 0.5, c)
+		draw_arc(r.center, minf(r.size.x, r.size.y) * 0.5, 0, TAU, 22, Color(0.05, 0.06, 0.06, 0.7), 2.0, true)
+		txt(r.center + Vector2(0, -8), labels[i], 16 if i == 0 else 14, Color(0.95, 0.95, 0.90), 1)
+
 
 func draw_buy() -> void:
 	draw_rect(Rect2(0, 0, W, H), Color(0.03, 0.04, 0.05, 0.82))
@@ -234,7 +265,7 @@ func draw_settings() -> void:
 		"ПОЛНЫЙ ЭКРАН: " + ("ВКЛ" if game.fullscreen else "ВЫКЛ"),
 		"ЧУВСТВИТЕЛЬНОСТЬ: " + str(Settings.MOUSE_SENSITIVITY),
 		"СЛОЖНОСТЬ БОТОВ: " + ["НОВИЧОК", "ОБЫЧНЫЙ", "ВЕТЕРАН"][game.bot_diff],
-		"ЗВУК: ВКЛ",
+		"СЕНСОРНЫЕ КНОПКИ: " + ("ВКЛ" if game.show_touch else "ВЫКЛ"),
 		"НАЗАД"
 	]
 	for i in range(buttons.size()):
@@ -279,6 +310,8 @@ func _gui_input(event: InputEvent) -> void:
 		for i in range(buttons.size()):
 			if buttons[i].has_point(p):
 				hover = i
+		if game.screen == game.SC.MENU and hover in [0, 1]:
+			game.set_preview_map(hover)
 		queue_redraw()
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var p: Vector2 = event.position / ui_scale

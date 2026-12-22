@@ -18,6 +18,8 @@ var difficulty: float = 1.0
 var has_bomb: bool = false
 var home_pos: Vector3 = Vector3.ZERO
 var target_node: Node = null
+var game_ref = null
+var last_attacker: String = ""
 
 @onready var visual: Node3D = $Visual
 @onready var head_hit: Area3D = $Hitboxes/Head
@@ -62,6 +64,7 @@ func _set_team_color() -> void:
 func take_dammage(body_part: String, hit_dammage: float) -> void:
 	if not alive:
 		return
+	last_attacker = "ИГРОК" if (Global.player != null and team == 1) else "СОЮЗНИК"
 	hp -= int(hit_dammage)
 	if hp <= 0:
 		_die()
@@ -69,6 +72,8 @@ func take_dammage(body_part: String, hit_dammage: float) -> void:
 
 func _die() -> void:
 	alive = false
+	if game_ref != null and game_ref.has_method("add_feed"):
+		game_ref.add_feed(last_attacker + " > БОТ " + str(team))
 	collision_layer = 0
 	for h in [$Hitboxes/Head, $Hitboxes/Torso, $Hitboxes/Legs]:
 		h.collision_layer = 0
@@ -128,6 +133,8 @@ func _shoot_at(enemy: Node) -> void:
 			if cur.has_method("take_dammage"):
 				var part: String = "head" if (col is Area3D and str(col.name).to_lower().contains("head")) else "torso"
 				cur.take_dammage(part, 10.0 + difficulty * 5.0)
+				if cur == Global.player and game_ref != null:
+					game_ref.damage_flash = 0.55
 				break
 			cur = cur.get_parent()
 
@@ -168,6 +175,19 @@ func _physics_process(delta: float) -> void:
 			else:
 				move_dir = to.normalized()
 				look_at(Vector3(goal.x, global_position.y, goal.z), Vector3.UP)
+
+	if move_dir.length() > 0.05:
+		# обход препятствий по боковым лучам
+		var space := get_world_3d().direct_space_state
+		var fwd := move_dir.normalized()
+		var side := Vector3(-fwd.z, 0.0, fwd.x)
+		var eye := global_position + Vector3(0, 1.0, 0)
+		var left_clear := space.intersect_ray(PhysicsRayQueryParameters3D.create(eye, eye + (fwd + side * 0.6).normalized() * 2.6, 1)).is_empty()
+		var right_clear := space.intersect_ray(PhysicsRayQueryParameters3D.create(eye, eye + (fwd - side * 0.6).normalized() * 2.6, 1)).is_empty()
+		if not left_clear and right_clear:
+			move_dir = (fwd + side * 1.4).normalized()
+		elif not right_clear and left_clear:
+			move_dir = (fwd - side * 1.4).normalized()
 
 	velocity.x = move_toward(velocity.x, move_dir.x * SPEED, 12.0 * delta)
 	velocity.z = move_toward(velocity.z, move_dir.z * SPEED, 12.0 * delta)
