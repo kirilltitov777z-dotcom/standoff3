@@ -57,6 +57,7 @@ func run() -> void:
 	check(g.bots.size() == 9, "5v5 with bots")
 	check((root.get_node("Global") as Node).get("player") != null, "template player spawned")
 	check(g.player_node.WEAPON_CONTROLLER.WEAPON_TYPE.name == &"ak47", "AK47 equipped")
+	g.money = 10000
 	g.buy_item("awp")
 	check(g.player_node.WEAPON_CONTROLLER.WEAPON_TYPE.name == &"awp", "modular weapon swap")
 
