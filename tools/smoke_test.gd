@@ -28,8 +28,8 @@ func run() -> void:
 		return
 	var g = scene.instantiate()
 	root.add_child(g)
-	await idle_frame
-	await idle_frame
+	await process_frame
+	await process_frame
 
 	check(Maps3D.MAPS.size() == 2, "two maps")
 	check(Maps3D.MAPS[0]["name"] == "ПЕСЧАНЫЙ ДВОР", "desert map")
@@ -45,13 +45,13 @@ func run() -> void:
 
 	var m = Maps3D.new().build_map(0)
 	root.add_child(m)
-	await idle_frame
+	await process_frame
 	check(m.get_child_count() > 20, "3D map geometry built")
 	m.queue_free()
 
 	g.start_match(0)
-	await idle_frame
-	await idle_frame
+	await process_frame
+	await process_frame
 	check(g.screen == g.SC.MATCH, "match started")
 	check(g.bots.size() == 9, "5v5 with bots")
 	check(Global.player != null, "template player spawned")
@@ -60,7 +60,7 @@ func run() -> void:
 	check(g.player_node.WEAPON_CONTROLLER.WEAPON_TYPE.name == &"awp", "modular weapon swap")
 
 	g._process(0.016)
-	await idle_frame
+	await process_frame
 
 	if fails == 0:
 		print("SMOKE RESULT: OK")

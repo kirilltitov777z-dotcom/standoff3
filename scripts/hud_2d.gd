@@ -192,8 +192,8 @@ func draw_minimap(m: Dictionary) -> void:
 	var mw := 250.0
 	var mh := 180.0
 	var sc: float = minf(mw / m["size"].x, mh / m["size"].y)
-	var w2 := m["size"].x * sc
-	var h2 := m["size"].y * sc
+	var w2: float = m["size"].x * sc
+	var h2: float = m["size"].y * sc
 	draw_rect(Rect2(mx - 5, my - 5, w2 + 10, h2 + 10), Color(0.04, 0.05, 0.06, 0.85))
 	draw_rect(Rect2(mx - 5, my - 5, w2 + 10, h2 + 10), Color(0.62, 0.56, 0.40, 0.45), false, 1.5)
 	draw_rect(Rect2(mx, my, w2, h2), Color(0.27, 0.30, 0.27, 0.9))
@@ -217,8 +217,8 @@ func draw_buy() -> void:
 	txt(Vector2(80, 60), "ЗАКУПКА   $ " + str(game.money), 42, Color(0.94, 0.92, 0.80))
 	for i in range(buttons.size()):
 		var r := buttons[i]
-		var it := BUY_ITEMS[i]
-		var can := game.money >= it["p"]
+		var it: Dictionary = BUY_ITEMS[i]
+		var can: bool = game.money >= it["p"]
 		var on := hover == i
 		var fill := Color(0.18, 0.22, 0.21) if on else (Color(0.13, 0.16, 0.16) if can else Color(0.09, 0.10, 0.10))
 		var bd := Color(0.88, 0.78, 0.42) if on else (Color(0.68, 0.64, 0.40) if can else Color(0.28, 0.29, 0.28))
@@ -275,13 +275,13 @@ func draw_result() -> void:
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		hover = -1
-		var p := event.position / ui_scale
+		var p: Vector2 = event.position / ui_scale
 		for i in range(buttons.size()):
 			if buttons[i].has_point(p):
 				hover = i
 		queue_redraw()
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		var p := event.position / ui_scale
+		var p: Vector2 = event.position / ui_scale
 		for i in range(buttons.size()):
 			if buttons[i].has_point(p):
 				game.ui_action(i)

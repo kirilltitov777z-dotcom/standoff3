@@ -289,7 +289,7 @@ func _process(delta: float) -> void:
 	for b in bots:
 		if is_instance_valid(b) and b.alive:
 			alive[b.team] += 1
-	var p_alive := player_node != null and player_node.health > 0
+	var p_alive: bool = player_node != null and player_node.health > 0
 	if p_alive:
 		alive[0] += 1
 	if alive[1] == 0 and bomb_state != 2:
@@ -323,7 +323,7 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed:
-		var sc := event.keycode
+		var sc: int = event.keycode
 		if sc == KEY_F11:
 			toggle_fullscreen()
 			return
@@ -358,7 +358,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		score_visible = false
 	elif event is InputEventScreenTouch or event is InputEventScreenDrag:
 		if screen == SC.MATCH and player_node != null:
-			if event.position.x > get_viewport_rect().size.x * 0.5:
+			if event.position.x > ui.get_viewport_rect().size.x * 0.5:
 				touch_look = event.relative if event is InputEventScreenDrag else Vector2.ZERO
 				if event is InputEventScreenTouch and event.pressed:
 					touch_fire = true

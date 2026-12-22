@@ -18,6 +18,7 @@ SignalBus="*res://shared/signal_bus.gd"
 Global="*res://shared/global.gd"
 WeaponDatabase="*res://shared/weapon_database.gd"
 GlobalInput="*res://shared/input.gd"
+DebugDraw="*res://utils/debug_draw.tscn"
 
 [display]
 
