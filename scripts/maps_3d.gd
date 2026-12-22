@@ -246,9 +246,6 @@ func build_map(map_idx: int) -> Node3D:
 	e.fog_enabled = true
 	e.fog_light_color = e.background_color
 	e.fog_density = 0.008 if desert else 0.012
-	e.fog_depth_enabled = true
-	e.fog_depth_begin = 16.0
-	e.fog_depth_end = 90.0 if desert else 70.0
 	env.environment = e
 	root.add_child(env)
 
