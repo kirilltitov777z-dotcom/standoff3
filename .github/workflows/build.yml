@@ -3,6 +3,7 @@ name: STANDOFF 3 — check & build
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   pull_request:
   workflow_dispatch:
 
@@ -97,3 +98,38 @@ jobs:
           name: STANDOFF3-android
           path: export/STANDOFF3.apk
           if-no-files-found: error
+
+  release:
+    name: Публикация релиза (EXE + APK)
+    needs: check
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - name: Скачать артефакт Windows
+        uses: actions/download-artifact@v4
+        with:
+          name: STANDOFF3-windows
+          path: dist
+
+      - name: Скачать артефакт Android
+        uses: actions/download-artifact@v4
+        with:
+          name: STANDOFF3-android
+          path: dist
+
+      - name: Опубликовать релиз
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/STANDOFF3.exe
+            dist/STANDOFF3.apk
+          generate_release_notes: true
+          body: |
+            Некоммерческий фан-проект. Не связан со Standoff и Counter-Strike, воспроизведения нет: карты оригинальные, вся графика рисуется кодом через _draw.
+
+            - STANDOFF3.exe — Windows x64, один файл
+            - STANDOFF3.apk — Android arm64, ставить на телефон (неизвестные источники)
+
+            Управление: WASD + мышь, ЛКМ огонь, R перезарядка, B закупка, Tab счёт, Esc пауза. Секретка в меню: T I M O F E I.
