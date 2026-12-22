@@ -20,6 +20,7 @@ func update(delta):
 				a["ammo"] = host.buy_items[a["weapon"]]["mag"]
 				a["reserve"] -= 1
 		a["think"] -= delta
+		var prev = a["pos"]
 		var enemy = host.nearest_enemy(a)
 		if enemy != null:
 			var d = a["pos"].distance_to(enemy["pos"])
@@ -39,3 +40,4 @@ func update(delta):
 		var dir = (goal - a["pos"]).normalized()
 		a["aim"] = dir.angle()
 		host.move_actor(a, dir * (62.0 + diff * 18.0) * delta)
+		a["walk"] = float(a.get("walk", 0.0)) + a["pos"].distance_to(prev) * 0.16
