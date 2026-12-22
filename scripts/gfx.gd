@@ -93,9 +93,9 @@ static func _floor_tile(base, desert, seed_v):
 	for i in range(14):
 		var x = int(_rnd(i, 1, seed_v) * 120.0)
 		var y = int(_rnd(i, 2, seed_v) * 120.0)
-		var len = 6 + int(_rnd(i, 3, seed_v) * 22.0)
+		var seg_len = 6 + int(_rnd(i, 3, seed_v) * 22.0)
 		var ang = _rnd(i, 4, seed_v) * TAU
-		_line(img, x, y, x + int(cos(ang) * len), y + int(sin(ang) * len), Color(0, 0, 0), 0.16, 1)
+		_line(img, x, y, x + int(cos(ang) * seg_len), y + int(sin(ang) * seg_len), Color(0, 0, 0), 0.16, 1)
 	return img
 
 
