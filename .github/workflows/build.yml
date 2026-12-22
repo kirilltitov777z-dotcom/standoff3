@@ -1,0 +1,153 @@
+name: STANDOFF 3 — check & build (Godot 4.5)
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: 4.5.2
+
+jobs:
+  check:
+    name: Проверка проекта (Godot 4.5.2)
+    runs-on: ubuntu-22.04
+    container:
+      image: barichello/godot-ci:4.5.2
+      env:
+        XDG_DATA_HOME: /root/.local/share
+        XDG_CONFIG_HOME: /root/.config
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Проверка структуры
+        run: |
+          set -e
+          for d in core shared entities objects ui utils levels/main scripts scenes assets tools; do
+            test -d "$d" || { echo "missing folder: $d"; exit 1; }
+          done
+          test -f levels/main/main.tscn
+          test -f levels/main/game.gd
+          test -f scripts/maps_3d.gd
+          test -f scripts/bot_3d.gd
+          test -f scripts/hud_2d.gd
+          test -f entities/player/player.tscn
+          test -f export_presets.cfg
+          test -f project.godot
+          godot --version
+          echo "structure OK"
+
+      - name: Настройка Godot (SDK + keystore для Android)
+        run: |
+          set -e
+          mkdir -p /root/.config/godot /root/.local/share/godot
+          if [ ! -f /root/debug.keystore ]; then
+            keytool -genkey -v -keystore /root/debug.keystore -alias androiddebugkey \
+              -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          cat > /root/.config/godot/editor_settings-4.tres <<'EOF'
+          [gd_resource type="EditorSettings" format=2]
+
+          [resource]
+          export/android/android_sdk_path = "/usr/lib/android-sdk"
+          export/android/debug_keystore = "/root/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          EOF
+
+      - name: Импорт ресурсов
+        run: |
+          set -e
+          timeout 240 godot --headless --editor --quit 2>&1 | tee import.log
+          echo "import OK"
+
+      - name: Запуск Smoke-теста
+        run: |
+          set -e
+          timeout 180 godot --headless -s tools/smoke_test.gd 2>&1 | tee smoke.log
+          ! grep -q "SCRIPT ERROR" smoke.log
+          grep -q "SMOKE RESULT: OK" smoke.log
+
+      - name: Сборка Windows EXE
+        run: |
+          set -e
+          mkdir -p export
+          timeout 300 godot --headless --export-release "Windows Desktop" "$(pwd)/export/STANDOFF3.exe" 2>&1 | tee export.log
+          test -s export/STANDOFF3.exe
+          test "$(stat -c%s export/STANDOFF3.exe)" -gt 5000000
+          file export/STANDOFF3.exe || true
+          ls -la export
+
+      - name: Сборка Android APK
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: /root/debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+        run: |
+          set -e
+          mkdir -p export
+          timeout 300 godot --headless --export-debug "Android" "$(pwd)/export/STANDOFF3.apk" 2>&1 | tee apk.log
+          test -s export/STANDOFF3.apk
+          test "$(stat -c%s export/STANDOFF3.apk)" -gt 5000000
+          unzip -l export/STANDOFF3.apk | grep -E "classes.dex|libarm64-v8a" | head -6
+          /usr/lib/android-sdk/build-tools/33.0.2/apksigner verify export/STANDOFF3.apk | head -6
+          ls -la export
+
+      - name: Артефакт Windows
+        uses: actions/upload-artifact@v4
+        with:
+          name: STANDOFF3-windows
+          path: export/STANDOFF3.exe
+          if-no-files-found: error
+
+      - name: Артефакт Android (телефон)
+        uses: actions/upload-artifact@v4
+        with:
+          name: STANDOFF3-android
+          path: export/STANDOFF3.apk
+          if-no-files-found: error
+
+  release:
+    name: Публикация релиза (EXE + APK)
+    needs: check
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - name: Скачать артефакт Windows
+        uses: actions/download-artifact@v4
+        with:
+          name: STANDOFF3-windows
+          path: dist
+
+      - name: Скачать артефакт Android
+        uses: actions/download-artifact@v4
+        with:
+          name: STANDOFF3-android
+          path: dist
+
+      - name: Опубликовать релиз
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/STANDOFF3.exe
+            dist/STANDOFF3.apk
+          generate_release_notes: true
+          body: |
+            Некоммерческий тактический 3D FPS фан-проект. Основа — Godot-FPS-Template (MIT): машина состояний игрока, модульное оружие, 3D-модели бойцов и оружия. Карты и материалы оригинальные, генерируются кодом. Не связан со Standoff и Counter-Strike.
+
+            - STANDOFF3.exe — Windows x64, один файл
+            - STANDOFF3.apk — Android arm64, ставить на телефон (неизвестные источники)
+
+            Управление: WASD + мышь, ЛКМ огонь, ПКМ прицел, R перезарядка, Shift бег, Ctrl присед, Space прыжок, B закупка, Tab счёт, E бомба, ESC пауза, F11 полный экран.

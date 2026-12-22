@@ -1,0 +1,105 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/bot_3d.gd" id="1_bot"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.34
+height = 1.75
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_legs"]
+radius = 0.24
+height = 0.78
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_torso"]
+radius = 0.30
+height = 0.85
+
+[sub_resource type="SphereMesh" id="SphereMesh_helmet"]
+radius = 0.22
+height = 0.36
+
+[sub_resource type="BoxMesh" id="BoxMesh_visor"]
+size = Vector3(0.22, 0.09, 0.32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gun"]
+size = Vector3(0.09, 0.11, 0.78)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_head"]
+radius = 0.27
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_torso"]
+size = Vector3(0.66, 0.8, 0.48)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_legs"]
+size = Vector3(0.56, 0.72, 0.44)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
+albedo_color = Color(0.10, 0.11, 0.11, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cloth"]
+albedo_color = Color(0.24, 0.27, 0.23, 1)
+roughness = 0.9
+
+[node name="Bot3D" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_bot")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.88, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Legs" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.4, 0)
+mesh = SubResource("CapsuleMesh_legs")
+material_override = SubResource("StandardMaterial3D_cloth")
+
+[node name="Torso" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.08, 0)
+mesh = SubResource("CapsuleMesh_torso")
+
+[node name="Helmet" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.58, 0)
+mesh = SubResource("SphereMesh_helmet")
+
+[node name="Visor" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.56, -0.18)
+mesh = SubResource("BoxMesh_visor")
+material_override = SubResource("StandardMaterial3D_dark")
+
+[node name="Rifle" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.18, 1.12, -0.42)
+mesh = SubResource("BoxMesh_gun")
+material_override = SubResource("StandardMaterial3D_dark")
+
+[node name="Muzzle" type="Marker3D" parent="Visual"]
+position = Vector3(0.18, 1.12, -0.85)
+
+[node name="Hitboxes" type="Node3D" parent="."]
+
+[node name="Head" type="Area3D" parent="Hitboxes"]
+collision_layer = 2
+collision_mask = 0
+position = Vector3(0, 1.58, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitboxes/Head"]
+shape = SubResource("SphereShape3D_head")
+
+[node name="Torso" type="Area3D" parent="Hitboxes"]
+collision_layer = 2
+collision_mask = 0
+position = Vector3(0, 1.08, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitboxes/Torso"]
+shape = SubResource("BoxShape3D_torso")
+
+[node name="Legs" type="Area3D" parent="Hitboxes"]
+collision_layer = 2
+collision_mask = 0
+position = Vector3(0, 0.38, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitboxes/Legs"]
+shape = SubResource("BoxShape3D_legs")

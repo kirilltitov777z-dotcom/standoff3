@@ -1,0 +1,427 @@
+[gd_scene load_steps=40 format=3 uid="uid://dho5eo7kunfv6"]
+
+[ext_resource type="PackedScene" uid="uid://cgfgpspaw6mk2" path="res://entities/player/assets/character/3dmodel/T-Pose.glb" id="1_ngsvg"]
+[ext_resource type="Animation" uid="uid://c26wlf4eqboun" path="res://entities/player/assets/character/animations/t_pose.res" id="2_3aba5"]
+[ext_resource type="Script" uid="uid://b78jv5srcx3b4" path="res://entities/player/character.gd" id="2_okrvg"]
+[ext_resource type="PackedScene" uid="uid://codim5w54hn3c" path="res://objects/weapons/ak47/ak47_character.tscn" id="3_l4qs6"]
+[ext_resource type="Animation" uid="uid://bfxjee8t85b2a" path="res://entities/player/assets/character/animations/pistol/pistol_idle.res" id="3_qs5d7"]
+[ext_resource type="Animation" uid="uid://h8aac18qhy0o" path="res://entities/player/assets/character/animations/pistol/pistol_idle_jump.res" id="4_k7lhy"]
+[ext_resource type="Animation" uid="uid://cbj5pfewpksr6" path="res://entities/player/assets/character/animations/pistol/pistol_walk_backward.res" id="6_k7lhy"]
+[ext_resource type="Animation" uid="uid://dbxmp63malcty" path="res://entities/player/assets/character/animations/pistol/pistol_walk_jump.res" id="7_tixjc"]
+[ext_resource type="Animation" uid="uid://dlwbqtpdrpibo" path="res://entities/player/assets/character/animations/pistol/pistol_walk_left.res" id="8_tixjc"]
+[ext_resource type="Animation" uid="uid://b44j2ihub2ra6" path="res://entities/player/assets/character/animations/pistol/pistol_walk_right.res" id="9_l6pad"]
+[ext_resource type="Animation" uid="uid://bc0156mt8y1xg" path="res://entities/player/assets/character/animations/pistol/pistol_walk.res" id="10_03316"]
+[ext_resource type="Animation" uid="uid://dyxtw841iynd8" path="res://entities/player/assets/character/animations/rifle/rifle_idle_jump.res" id="11_xrxee"]
+[ext_resource type="Animation" uid="uid://u2iiwkqyislm" path="res://entities/player/assets/character/animations/rifle/rilfe_idle.res" id="12_5ayjq"]
+[ext_resource type="Animation" uid="uid://dwj1b4wx7qnwx" path="res://entities/player/assets/character/animations/rifle/rifle_walk_backward.res" id="13_2ng38"]
+[ext_resource type="Animation" uid="uid://bn55b3hw7xmly" path="res://entities/player/assets/character/animations/rifle/rifle_walk_jump.res" id="14_okrvg"]
+[ext_resource type="Animation" uid="uid://dki072nq57vfl" path="res://entities/player/assets/character/animations/rifle/rifle_walk_left.res" id="15_l4qs6"]
+[ext_resource type="Animation" uid="uid://xl476cyxiyoo" path="res://entities/player/assets/character/animations/rifle/rifle_walk_right.res" id="16_kxsmg"]
+[ext_resource type="Animation" uid="uid://rp56ba2yit00" path="res://entities/player/assets/character/animations/rifle/rifle_walk.res" id="17_cehyb"]
+[ext_resource type="Animation" uid="uid://bbio6oyhlylgu" path="res://entities/player/assets/character/animations/rifle/rifle_idle_aiming.res" id="19_l4qs6"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_l4qs6"]
+radius = 0.1
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_l4qs6"]
+radius = 0.0586254
+height = 0.35
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kxsmg"]
+radius = 0.05
+height = 0.271571
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cehyb"]
+radius = 0.05
+height = 0.276158
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e6tb6"]
+size = Vector3(0.144, 0.0305762, 0.0974365)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e6tb6"]
+radius = 0.05
+height = 0.4
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h1t0a"]
+radius = 0.05
+height = 0.415874
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gl5mq"]
+radius = 0.05
+height = 0.167
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ch6nd"]
+radius = 0.02
+height = 0.1
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e446b"]
+radius = 5.0
+height = 30.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a0m08"]
+radius = 5.0
+height = 30.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l4qs6"]
+size = Vector3(10, 15, 5)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wnedd"]
+radius = 8.0
+height = 40.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qfku4"]
+radius = 8.0
+height = 40.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vyq0l"]
+radius = 5.0
+height = 20.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7r8kb"]
+radius = 5.0
+height = 15.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_l6pad"]
+font_color = Color(0.605469, 0.605469, 0.605469, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tixjc"]
+_data = {
+&"t_pose": ExtResource("2_3aba5")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1q7ib"]
+_data = {
+&"idle": ExtResource("3_qs5d7"),
+&"idle_jump": ExtResource("4_k7lhy"),
+&"walk_backward": ExtResource("6_k7lhy"),
+&"walk_forward": ExtResource("10_03316"),
+&"walk_jump": ExtResource("7_tixjc"),
+&"walk_left": ExtResource("8_tixjc"),
+&"walk_right": ExtResource("9_l6pad")
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l6pad"]
+_data = {
+&"idle": ExtResource("12_5ayjq"),
+&"idle_aiming": ExtResource("19_l4qs6"),
+&"idle_jump": ExtResource("11_xrxee"),
+&"walk": ExtResource("17_cehyb"),
+&"walk_backward": ExtResource("13_2ng38"),
+&"walk_jump": ExtResource("14_okrvg"),
+&"walk_left": ExtResource("15_l4qs6"),
+&"walk_right": ExtResource("16_kxsmg")
+}
+
+[node name="Character" instance=ExtResource("1_ngsvg")]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
+script = ExtResource("2_okrvg")
+
+[node name="Skeleton3D" parent="." index="0"]
+bones/0/position = Vector3(-0.000142671, 101.24, 0.0643746)
+bones/2/rotation = Quaternion(-0.0146522, 0.0195989, -0.0148803, 0.99959)
+bones/4/rotation = Quaternion(0.0131514, 0.00717708, -0.00524342, 0.999874)
+bones/5/rotation = Quaternion(0.0129067, 0.00718558, -0.00512785, 0.999878)
+bones/8/rotation = Quaternion(0.0814873, 0.0454341, 0.0179927, 0.995476)
+bones/11/rotation = Quaternion(0.0267291, -0.093387, 0.0189558, 0.995091)
+bones/20/rotation = Quaternion(0.527833, 0.61416, -0.468359, 0.353327)
+bones/22/rotation = Quaternion(-0.0301476, -0.00232986, 0.0971251, 0.994813)
+bones/24/rotation = Quaternion(3.26741e-07, -0.000785254, 2.95216e-07, 1)
+bones/27/rotation = Quaternion(0.00788253, -0.0972795, -0.0421393, 0.994333)
+bones/30/rotation = Quaternion(-0.00378814, 0.000990734, 0.0395682, 0.999209)
+bones/32/rotation = Quaternion(-3.35276e-07, -0.000101985, 0.00477599, 0.999989)
+bones/34/rotation = Quaternion(2.19792e-07, -7.83906e-06, -9.80506e-05, 1)
+bones/37/rotation = Quaternion(0.215497, 0.0701489, 0.253996, 0.94028)
+bones/40/rotation = Quaternion(1.41189e-06, -0.000230388, 0.0699479, 0.997551)
+bones/43/rotation = Quaternion(-6.43656e-05, -0.00146691, -0.0192193, 0.999814)
+bones/47/rotation = Quaternion(-0.00370549, -0.000832907, 0.0409836, 0.999153)
+bones/49/rotation = Quaternion(2.79397e-07, -3.71013e-05, 0.00203584, 0.999998)
+bones/51/rotation = Quaternion(-2.99886e-07, 4.97814e-05, 0.00153388, 0.999999)
+bones/54/rotation = Quaternion(-0.00381654, 0.00162282, 0.0400279, 0.99919)
+bones/57/rotation = Quaternion(4.80563e-07, -6.93538e-05, 0.00115795, 0.999999)
+bones/59/rotation = Quaternion(-2.23517e-08, 0.000193313, 0.00552, 0.999985)
+bones/62/rotation = Quaternion(-0.00376131, 0.000437706, 0.0420147, 0.99911)
+bones/64/rotation = Quaternion(-1.35973e-07, -6.58692e-06, 0.000884742, 1)
+bones/66/rotation = Quaternion(1.92318e-07, 7.76433e-06, 0.000613034, 1)
+bones/69/rotation = Quaternion(-0.527838, 0.614146, -0.46836, -0.353342)
+bones/71/rotation = Quaternion(-0.0301426, 0.00233166, -0.0971116, 0.994814)
+bones/72/rotation = Quaternion(2.34552e-07, 0.000785757, 7.52179e-08, 1)
+bones/75/rotation = Quaternion(0.00787767, 0.097265, 0.0421401, 0.994335)
+bones/78/rotation = Quaternion(-0.00378427, -0.000990751, -0.0395683, 0.999209)
+bones/80/rotation = Quaternion(-1.11759e-07, 0.000101943, -0.00477608, 0.999989)
+bones/82/rotation = Quaternion(4.52856e-07, 7.82361e-06, 9.82286e-05, 1)
+bones/85/rotation = Quaternion(0.2155, -0.0701511, -0.253996, 0.940279)
+bones/88/rotation = Quaternion(1.76206e-06, 0.000230378, -0.0699484, 0.997551)
+bones/91/rotation = Quaternion(-6.46561e-05, 0.00146663, 0.0192195, 0.999814)
+bones/95/rotation = Quaternion(-0.00370132, 0.000832562, -0.040984, 0.999153)
+bones/97/rotation = Quaternion(1.02445e-07, 3.69819e-05, -0.00203587, 0.999998)
+bones/99/rotation = Quaternion(-2.34693e-07, -4.97813e-05, -0.00153379, 0.999999)
+bones/102/rotation = Quaternion(-0.00381223, -0.00162328, -0.0400281, 0.99919)
+bones/105/rotation = Quaternion(-4.28408e-08, 6.94126e-05, -0.00115798, 0.999999)
+bones/107/rotation = Quaternion(2.16067e-07, -0.000193298, -0.00552012, 0.999985)
+bones/110/rotation = Quaternion(-0.00375723, -0.000437343, -0.0420267, 0.999109)
+bones/112/rotation = Quaternion(-3.47383e-07, 6.37817e-06, -0.000872612, 1)
+bones/114/rotation = Quaternion(-2.66824e-07, -7.61561e-06, -0.000613004, 1)
+bones/117/rotation = Quaternion(-0.000112227, -0.00661499, 0.999974, 0.00302125)
+bones/120/rotation = Quaternion(-0.018382, -2.0468e-05, 0.00593663, 0.999813)
+bones/123/rotation = Quaternion(0.448395, 0.0172813, -0.0059064, 0.893649)
+bones/126/rotation = Quaternion(0.358109, -0.02678, 0.00967795, 0.933245)
+bones/128/rotation = Quaternion(0.000108998, -0.00672539, 0.999973, -0.00304151)
+bones/132/rotation = Quaternion(-0.0181651, 1.97622e-05, -0.00595985, 0.999817)
+bones/135/rotation = Quaternion(0.448301, -0.017268, 0.00596549, 0.893696)
+bones/138/rotation = Quaternion(0.338736, 0.0272386, -0.00981108, 0.940436)
+
+[node name="DebugCameraBone" type="BoneAttachment3D" parent="Skeleton3D" index="9"]
+transform = Transform3D(0.998789, 0.0291741, 0.0396178, -0.0303227, 0.999128, 0.0287091, -0.0387457, -0.0298756, 0.998802, -0.000256883, 111.097, -1.15881)
+bone_name = "mixamorigSpine"
+bone_idx = 2
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="Skeleton3D/DebugCameraBone" index="0"]
+transform = Transform3D(0.841176, -0.229611, 0.489593, 0.0802491, 0.948357, 0.306886, -0.534773, -0.218856, 0.816161, 85.1808, 38.7801, 121.407)
+remote_path = NodePath("../../../DebugCameraSubViewport/ExternalCameraDebug/SubViewport/Camera3D")
+
+[node name="WeaponAttachment" type="BoneAttachment3D" parent="Skeleton3D" index="10"]
+transform = Transform3D(-0.0260128, -0.998265, -0.0528252, -0.141355, 0.0559852, -0.988375, 0.989617, -0.0182433, -0.142566, -71.9654, 148.811, 2.77066)
+bone_name = "mixamorigRightHand"
+bone_idx = 75
+
+[node name="CharWeaponScene" type="Node3D" parent="Skeleton3D/WeaponAttachment" index="0"]
+unique_name_in_owner = true
+transform = Transform3D(-4.0932, 126.532, 59.7744, 131.203, 24.2689, -42.3882, -48.6722, 54.7792, -119.291, 7.65334, 12.2852, 3.70656)
+
+[node name="AK47Character" parent="Skeleton3D/WeaponAttachment" index="1" instance=ExtResource("3_l4qs6")]
+transform = Transform3D(-6.90151, 137.993, 22.5887, 139.822, 6.57301, 2.56539, 1.46798, 22.6864, -138.142, 6.83572, 15.4979, 3.54676)
+visible = false
+
+[node name="HeadAttachment" type="BoneAttachment3D" parent="Skeleton3D" index="11"]
+transform = Transform3D(0.999284, -0.000437343, -0.0378253, -0.00867246, 0.970651, -0.240336, 0.0368203, 0.240492, 0.969953, 2.65408, 160.21, 6.28468)
+bone_name = "mixamorigHead"
+bone_idx = 11
+
+[node name="Head" type="Area3D" parent="Skeleton3D/HeadAttachment" index="0"]
+transform = Transform3D(0.999985, 0.00039487, 0.00540023, -0.000372376, 0.999991, -0.00415, -0.00540149, 0.00414771, 0.999977, 0.125587, 9.07346, 1.85851)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/HeadAttachment/Head" index="0"]
+shape = SubResource("SphereShape3D_l4qs6")
+
+[node name="TorsoAttachment" type="BoneAttachment3D" parent="Skeleton3D" index="12"]
+transform = Transform3D(0.998789, 0.0291741, 0.0396178, -0.0303227, 0.999128, 0.0287091, -0.0387457, -0.0298756, 0.998802, -0.000256883, 111.097, -1.15881)
+bone_name = "mixamorigSpine"
+bone_idx = 2
+
+[node name="Torso" type="Area3D" parent="Skeleton3D/TorsoAttachment" index="0"]
+transform = Transform3D(0.999983, -0.00564268, -0.00128928, 0.00564237, 0.999984, -0.000227963, 0.00129026, 0.000220682, 0.999999, 1.61236, 10.219, 2.48349)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/TorsoAttachment/Torso" index="0"]
+transform = Transform3D(0.999997, -0.00227661, -8.25524e-06, 0.00227656, 0.999996, -0.00170796, 1.23978e-05, 0.00170792, 0.999999, -0.879965, 3.66813, -0.652694)
+shape = SubResource("CapsuleShape3D_l4qs6")
+
+[node name="RightArmAttachment" type="BoneAttachment3D" parent="Skeleton3D" index="13"]
+transform = Transform3D(0.0463354, -0.996421, -0.0707003, -0.336098, 0.051099, -0.94044, 0.940687, 0.0673379, -0.332527, -17.3274, 146.009, -0.921753)
+bone_name = "mixamorigRightArm"
+bone_idx = 71
+
+[node name="RightArm" type="Area3D" parent="Skeleton3D/RightArmAttachment" index="0"]
+transform = Transform3D(-0.502227, 0.000856951, -0.864736, 0.00537602, -0.999977, -0.00411314, -0.864719, -0.00671444, 0.50221, 0.0454178, 13.4157, -0.450317)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/RightArmAttachment/RightArm" index="0"]
+shape = SubResource("CapsuleShape3D_kxsmg")
+
+[node name="RightForearmAttachment" type="BoneAttachment3D" parent="Skeleton3D" index="14"]
+transform = Transform3D(0.0464463, -0.996421, -0.070627, -0.33462, 0.0510987, -0.940967, 0.941208, 0.0673376, -0.331049, -44.5422, 147.404, 0.917419)
+bone_name = "mixamorigRightForeArm"
+bone_idx = 72
+
+[node name="RightForearm" type="Area3D" parent="Skeleton3D/RightForearmAttachment" index="0"]
+transform = Transform3D(0.999084, 0.00026229, -0.0428029, -0.000318319, 0.999999, -0.00128238, 0.0428033, 0.00129362, 0.999083, -0.496761, 13.7959, 0.763649)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/RightForearmAttachment/RightForearm" index="0"]
+shape = SubResource("CapsuleShape3D_cehyb")
+
+[node name="RightHandAttachment" type="BoneAttachment3D" parent="Skeleton3D" index="15"]
+transform = Transform3D(-0.0260128, -0.998265, -0.0528252, -0.141355, 0.0559852, -0.988375, 0.989617, -0.0182433, -0.142566, -71.9654, 148.811, 2.77066)
+bone_name = "mixamorigRightHand"
+bone_idx = 75
+
+[node name="RightHand" type="Area3D" parent="Skeleton3D/RightHandAttachment" index="0"]
+transform = Transform3D(0.999313, -0.0362939, 0.00749987, 0.0368561, 0.994469, -0.098357, -0.00388865, 0.0985663, 0.995122, -0.0777378, 8.41251, 0.364014)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/RightHandAttachment/RightHand" index="0"]
+shape = SubResource("BoxShape3D_e6tb6")
+
+[node name="RightUpLegAttachment" type="BoneAttachment3D" parent="Skeleton3D" index="16"]
+transform = Transform3D(-0.999982, -0.00604085, -0.000264419, 0.00604382, -0.999894, -0.0132289, -0.000184477, -0.0132303, 0.999912, -9.09407, 94.6283, 0.00918337)
+bone_name = "mixamorigRightUpLeg"
+bone_idx = 117
+
+[node name="RightUpLeg" type="Area3D" parent="Skeleton3D/RightUpLegAttachment" index="0"]
+transform = Transform3D(0.999724, 0.022367, -0.00714871, -0.0223046, 0.999713, 0.00868466, 0.00734079, -0.00852284, 0.999937, 0.302721, 20.8282, 0.278803)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/RightUpLegAttachment/RightUpLeg" index="0"]
+shape = SubResource("CapsuleShape3D_e6tb6")
+
+[node name="RightLegAttachment" type="BoneAttachment3D" parent="Skeleton3D" index="17"]
+transform = Transform3D(-0.999983, 0.00584345, -0.000227105, -0.0058248, -0.998733, -0.0499746, -0.000518842, -0.0499724, 0.99875, -9.33768, 54.3056, -0.524355)
+bone_name = "mixamorigRightLeg"
+bone_idx = 120
+
+[node name="RightLeg" type="Area3D" parent="Skeleton3D/RightLegAttachment" index="0"]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/RightLegAttachment/RightLeg" index="0"]
+transform = Transform3D(1, 0, 5.96046e-08, 4.47035e-08, 1, -7.45058e-09, 0, 7.45058e-09, 1, 0.175234, 20.8855, 1.38181)
+shape = SubResource("CapsuleShape3D_h1t0a")
+
+[node name="RightFootAttachment" type="BoneAttachment3D" parent="Skeleton3D" index="18"]
+transform = Transform3D(-0.999279, -0.0227424, -0.0304095, -0.0089476, -0.637249, 0.770606, -0.0369038, 0.770322, 0.636586, -9.09332, 12.5414, -2.61406)
+bone_name = "mixamorigRightFoot"
+bone_idx = 123
+
+[node name="RightFoot" type="Area3D" parent="Skeleton3D/RightFootAttachment" index="0"]
+transform = Transform3D(1, 1.11759e-08, 9.31323e-09, 1.49012e-08, 1, 0, 1.49012e-08, -1.19209e-07, 1, 0.122871, 5.02057, -7.95811)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/RightFootAttachment/RightFoot" index="0"]
+transform = Transform3D(0.998548, -0.0341068, 0.0416983, 0.0347538, 0.999285, -0.014889, -0.0411606, 0.0163164, 0.999019, -0.5679, 1.75612, 8.01892)
+shape = SubResource("CapsuleShape3D_gl5mq")
+
+[node name="RightToeAttachment" type="BoneAttachment3D" parent="Skeleton3D" index="19"]
+transform = Transform3D(-0.999364, 2.06381e-06, 0.0356688, 0.0356384, 0.0413275, 0.99851, -0.00147203, 0.999146, -0.0413012, -9.46526, 2.11967, 9.98397)
+bone_name = "mixamorigRightToeBase"
+bone_idx = 126
+
+[node name="RightToe" type="Area3D" parent="Skeleton3D/RightToeAttachment" index="0"]
+transform = Transform3D(1, -1.16415e-10, 4.04543e-09, 1.16415e-10, 1, 3.72529e-09, -3.53248e-09, 0, 1, 0.101963, 0.118239, 2.85677)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/RightToeAttachment/RightToe" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -2.79397e-09, 3.72529e-09, 0, 1, 0.00498772, 3.87179, -0.000204086)
+shape = SubResource("CapsuleShape3D_ch6nd")
+
+[node name="LeftArmAttachment" type="BoneAttachment3D" parent="Skeleton3D" index="20"]
+transform = Transform3D(-0.0463336, 0.996421, -0.0707026, 0.336126, -0.0510997, -0.940429, -0.940676, -0.0673386, -0.332556, 19.9332, 144.098, -3.44)
+bone_name = "mixamorigLeftArm"
+bone_idx = 22
+
+[node name="LeftArm" type="Area3D" parent="Skeleton3D/LeftArmAttachment" index="0"]
+transform = Transform3D(0.999976, -0.00694333, 0.000368595, 0.00694242, 0.999973, 0.00248285, -0.000385731, -0.00248019, 0.999997, 0.0736732, 14.0608, -0.737686)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/LeftArmAttachment/LeftArm" index="0"]
+shape = SubResource("CapsuleShape3D_e446b")
+
+[node name="LeftForearmAttachment" type="BoneAttachment3D" parent="Skeleton3D" index="21"]
+transform = Transform3D(-0.046444, 0.996421, -0.0706303, 0.334649, -0.0511005, -0.940956, -0.941197, -0.0673382, -0.331078, 47.1451, 142.702, -5.279)
+bone_name = "mixamorigLeftForeArm"
+bone_idx = 24
+
+[node name="LeftForearm" type="Area3D" parent="Skeleton3D/LeftForearmAttachment" index="0"]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/LeftForearmAttachment/LeftForearm" index="0"]
+transform = Transform3D(0.999767, -0.0215329, 0.00108665, 0.0215239, 0.999738, 0.00766911, -0.00125143, -0.00764394, 0.999969, -0.176563, 14.5968, -0.855484)
+shape = SubResource("CapsuleShape3D_a0m08")
+
+[node name="LeftHandAttachment" type="BoneAttachment3D" parent="Skeleton3D" index="22"]
+transform = Transform3D(-0.144046, 0.987251, -0.0677194, 0.150078, -0.0458466, -0.98761, -0.978124, -0.152425, -0.141561, 74.5683, 141.296, -7.13226)
+bone_name = "mixamorigLeftHand"
+bone_idx = 27
+
+[node name="LeftHand" type="Area3D" parent="Skeleton3D/LeftHandAttachment" index="0"]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/LeftHandAttachment/LeftHand" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, -9.31323e-09, 0, 0, 1, -1.22412, 8.3898, -0.5755)
+shape = SubResource("BoxShape3D_l4qs6")
+
+[node name="LeftUpLegAttachment" type="BoneAttachment3D" parent="Skeleton3D" index="23"]
+transform = Transform3D(-0.999982, 0.00608139, 0.000258901, -0.00608432, -0.999891, -0.0134497, 0.000177079, -0.0134511, 0.99991, 9.09412, 94.6284, 0.00915775)
+bone_name = "mixamorigLeftUpLeg"
+bone_idx = 128
+
+[node name="LeftUpLeg" type="Area3D" parent="Skeleton3D/LeftUpLegAttachment" index="0"]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/LeftUpLegAttachment/LeftUpLeg" index="0"]
+transform = Transform3D(1, -9.80208e-10, 0, -5.00222e-11, 1, 1.86265e-09, 0, 2.79397e-09, 1, 0.130653, 21.4715, 0.288817)
+shape = SubResource("CapsuleShape3D_wnedd")
+
+[node name="LeftLegAttachment" type="BoneAttachment3D" parent="Skeleton3D" index="24"]
+transform = Transform3D(-0.999983, -0.00584905, 0.000223591, 0.00583068, -0.998744, -0.0497618, 0.000514369, -0.0497596, 0.998761, 9.33936, 54.3065, -0.533274)
+bone_name = "mixamorigLeftLeg"
+bone_idx = 132
+
+[node name="LeftLeg" type="Area3D" parent="Skeleton3D/LeftLegAttachment" index="0"]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/LeftLegAttachment/LeftLeg" index="0"]
+transform = Transform3D(1, 7.0213e-10, -5.82077e-11, -2.27374e-10, 1, 3.72529e-09, 0, 0, 1, -0.120167, 20.5836, 1.02556)
+shape = SubResource("CapsuleShape3D_qfku4")
+
+[node name="LeftFootAttachment" type="BoneAttachment3D" parent="Skeleton3D" index="25"]
+transform = Transform3D(-0.999279, 0.0228262, 0.0303371, 0.00883854, -0.637246, 0.77061, 0.0369224, 0.770322, 0.636585, 9.09477, 12.5419, -2.61408)
+bone_name = "mixamorigLeftFoot"
+bone_idx = 135
+
+[node name="LeftFoot" type="Area3D" parent="Skeleton3D/LeftFootAttachment" index="0"]
+transform = Transform3D(1, 0, 7.45058e-09, 0, 1, -2.98023e-08, 0, 0, 1, -0.0465622, -2.33367, 0.222206)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/LeftFootAttachment/LeftFoot" index="0"]
+transform = Transform3D(1, 0, 1.86265e-08, 0, 1, -1.78814e-07, 0, 0, 1, 0.206231, 9.12904, -0.0758944)
+shape = SubResource("CapsuleShape3D_vyq0l")
+
+[node name="LeftToeAttachment" type="BoneAttachment3D" parent="Skeleton3D" index="26"]
+transform = Transform3D(-0.99936, 1.55773e-05, -0.0357784, -0.0357784, -1.2219e-06, 0.99936, 1.5527e-05, 1, 1.75834e-06, 9.46808, 2.12022, 9.98395)
+bone_name = "mixamorigLeftToeBase"
+bone_idx = 138
+
+[node name="LeftToe" type="Area3D" parent="Skeleton3D/LeftToeAttachment" index="0"]
+transform = Transform3D(1, 0, 3.75259e-09, -1.81899e-12, 1, -1.13687e-13, 2.76139e-11, -1.13687e-13, 1, -0.115021, -3.8147e-06, 3.21275)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Skeleton3D/LeftToeAttachment/LeftToe" index="0"]
+transform = Transform3D(1, 1.81899e-12, 7.47788e-09, -3.63798e-12, 1, -1.13687e-13, 2.76139e-11, -1.13687e-13, 1, 5.14984e-05, 3.35414, 5.96046e-06)
+shape = SubResource("CapsuleShape3D_7r8kb")
+
+[node name="DebugCameraSubViewport" type="VBoxContainer" parent="." index="1"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -250.0
+offset_bottom = 277.0
+grow_horizontal = 0
+
+[node name="Label" type="Label" parent="DebugCameraSubViewport" index="0"]
+layout_mode = 2
+text = "DEBUG CAMERA"
+label_settings = SubResource("LabelSettings_l6pad")
+horizontal_alignment = 1
+
+[node name="ExternalCameraDebug" type="SubViewportContainer" parent="DebugCameraSubViewport" index="1"]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="DebugCameraSubViewport/ExternalCameraDebug" index="0"]
+handle_input_locally = false
+msaa_3d = 3
+size = Vector2i(250, 250)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="DebugCameraSubViewport/ExternalCameraDebug/SubViewport" index="0"]
+transform = Transform3D(0.00821312, -0.00210336, 0.00530288, 0.000393195, 0.00948209, 0.00315204, -0.00569122, -0.0023803, 0.00787045, 0.910186, 1.50746, 1.15644)
+current = true
+
+[node name="AnimationPlayer" parent="." index="2"]
+libraries = {
+&"Default": SubResource("AnimationLibrary_tixjc"),
+&"Pistol": SubResource("AnimationLibrary_1q7ib"),
+&"Rifle": SubResource("AnimationLibrary_l6pad")
+}

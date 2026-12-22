@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="Weapons" load_steps=7 format=3 uid="uid://cuj4mlb2dot1d"]
+
+[ext_resource type="PackedScene" uid="uid://d0hcx4uh2u84" path="res://objects/weapons/ak47/ak_47.tscn" id="1_5kh04"]
+[ext_resource type="PackedScene" uid="uid://codim5w54hn3c" path="res://objects/weapons/ak47/ak47_character.tscn" id="1_f5jbs"]
+[ext_resource type="Texture2D" uid="uid://b2mlvglvlshyn" path="res://objects/weapons/ak47/ak47_miniature.png" id="1_y8dmc"]
+[ext_resource type="Script" uid="uid://tdc0pwp4voaw" path="res://objects/weapons/weapons_base_resource.gd" id="2_5kh04"]
+[ext_resource type="AudioStream" uid="uid://bwobq5uywsu3e" path="res://objects/weapons/ak47/ak-reload.wav" id="3_7c3pk"]
+[ext_resource type="AudioStream" uid="uid://bd7kv5ebw3kyk" path="res://objects/weapons/ak47/ak47_shot.wav" id="3_p8268"]
+
+[resource]
+script = ExtResource("2_5kh04")
+name = &"ak47"
+position = Vector3(0.134, -0.143, -0.261)
+rotation = Vector3(0, 89.1, 0)
+scale = Vector3(1, 1, 1)
+scene = ExtResource("1_5kh04")
+icon_texture = ExtResource("1_y8dmc")
+aim_position = Vector3(0, -0.069, -0.216)
+aim_rotation = Vector3(0, 90, 0)
+aim_speed = 8.0
+aim_fov = 50.0
+sway_min = Vector2(-20, -20)
+sway_max = Vector2(20, 20)
+sway_speed_position = 0.07
+sway_speed_rotation = 0.1
+sway_amount_position = 0.1
+sway_amount_rotation = 30.0
+idle_sway_adjustment = 10.0
+idle_sway_rotation_strength = 300.0
+random_sway_amount = 5.0
+recoil_amount_x = 0.1
+recoil_amount_y = 0.0
+recoil_snap_amount = 5.0
+recoil_speed = 7.0
+aim_recoil_amount_x = 0.06
+aim_recoil_amount_y = 0.03
+muzzle_flash_position = Vector3(0.491, 0.026, 0.011)
+char_muzzle_flash_position = Vector3(0, 0, 0)
+dammage = 30
+fire_rate = 0.08
+shooting_type = 0
+max_ammo = 30
+shoot_sound = ExtResource("3_p8268")
+reload_sound = ExtResource("3_7c3pk")
+char_scene = ExtResource("1_f5jbs")
+char_anim_type = 1
+char_weapon_position = Vector3(6.836, 15.498, 3.547)
+char_weapon_rotation = Vector3(-1, 170.7, 87.3)
+char_weapon_scale = Vector3(140, 140, 140)
+metadata/_custom_type_script = "uid://tdc0pwp4voaw"
