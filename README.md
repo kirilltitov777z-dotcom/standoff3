@@ -1,4 +1,4 @@
-# STANDOFF 3 — 3D тактический FPS (Godot 4.5)
+# STANDOFF 3 — 3D тактический FPS (Godot 4.4)
 
 Некоммерческий фан-проект. Не связан со Standoff и Counter-Strike, воспроизведений нет.
 Основа — **Godot-FPS-Template** (AxelReviron, MIT, `LICENSE`): машина состояний игрока (idle/walk/sprint/jump/fall/crouch/slide), модульная система оружия на ресурсах (`Weapons`), 3D-модели бойца и оружия, звуки, отдача, прицеливание, HUD/debug-панель.
@@ -25,4 +25,4 @@
 
 ## Сборка
 
-GitHub Actions (`.github/workflows/build.yml`) на `barichello/godot-ci:4.5.2` проверяет проект дымовым тестом и собирает `STANDOFF3.exe` (Windows x64) + `STANDOFF3.apk` (Android arm64). По тегу `v*` артефакты автоматически публикуются в релиз.
+GitHub Actions (`.github/workflows/build.yml`) на `barichello/godot-ci:4.4.1` проверяет проект дымовым тестом и собирает `STANDOFF3.exe` (Windows x64) + `STANDOFF3.apk` (Android arm64). По тегу `v*` артефакты автоматически публикуются в релиз.

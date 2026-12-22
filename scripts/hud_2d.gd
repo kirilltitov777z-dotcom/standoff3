@@ -116,7 +116,7 @@ func draw_panel_bg() -> void:
 	txt(Vector2(menu_x + 40, 68), "STANDOFF 3", 54, Color(0.94, 0.92, 0.82))
 	draw_rect(Rect2(menu_x + 40, 130, 170, 3), Color(0.86, 0.74, 0.38))
 	txt(Vector2(menu_x + 42, 144), "ТАКТИЧЕСКИЙ 3D FPS · ФАН-ПРОЕКТ", 16, Color(0.62, 0.66, 0.62))
-	txt(Vector2(30, H - 34), game.VERSION + "   GODOT 4.5 / FPS TEMPLATE", 15, Color(0.55, 0.58, 0.55))
+	txt(Vector2(30, H - 34), game.VERSION + "   GODOT 4.4 / FPS TEMPLATE", 15, Color(0.55, 0.58, 0.55))
 	txt(Vector2(menu_x + 40, H - 34), "НЕ СВЯЗАН С STANDOFF И CS", 14, Color(0.45, 0.48, 0.46))
 
 

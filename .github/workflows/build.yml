@@ -1,4 +1,4 @@
-name: STANDOFF 3 — check & build (Godot 4.5)
+name: STANDOFF 3 — check & build (Godot 4.4)
 
 on:
   push:
@@ -11,14 +11,14 @@ permissions:
   contents: read
 
 env:
-  GODOT_VERSION: 4.5.2
+  GODOT_VERSION: 4.4.1
 
 jobs:
   check:
-    name: Проверка проекта (Godot 4.5.2)
+    name: Проверка проекта (Godot 4.4.2)
     runs-on: ubuntu-22.04
     container:
-      image: barichello/godot-ci:4.5.2
+      image: barichello/godot-ci:4.4.1
       env:
         XDG_DATA_HOME: /root/.local/share
         XDG_CONFIG_HOME: /root/.config
