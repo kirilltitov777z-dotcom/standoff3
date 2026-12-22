@@ -224,13 +224,13 @@ func draw_minimap(m: Dictionary) -> void:
 
 
 func draw_touch_controls() -> void:
-	var base := game.stick_center if game.stick_center != Vector2.ZERO else Vector2(150, H - 180)
-	var knob := base + game.stick_l * 62.0
+	var base: Vector2 = game.stick_center if game.stick_center != Vector2.ZERO else Vector2(150, H - 180)
+	var knob: Vector2 = base + game.stick_l * 62.0
 	draw_circle(base, 86, Color(0.05, 0.07, 0.08, 0.35))
 	draw_arc(base, 86, 0, TAU, 28, Color(0.85, 0.82, 0.66, 0.45), 2.0, true)
 	draw_circle(knob, 40, Color(0.85, 0.82, 0.66, 0.45))
 	draw_arc(knob, 40, 0, TAU, 20, Color(0.05, 0.06, 0.06, 0.8), 2.0, true)
-	var rects := game.touch_button_rects()
+	var rects: Array = game.touch_button_rects()
 	var labels := ["ОГОНЬ", "R", "ПРЫЖОК", "ПРИСЕД", "B", "II"]
 	var cols := [Color(0.90, 0.42, 0.32, 0.62), Color(0.48, 0.68, 0.88, 0.55),
 		Color(0.62, 0.85, 0.60, 0.55), Color(0.62, 0.85, 0.60, 0.55),
@@ -238,9 +238,9 @@ func draw_touch_controls() -> void:
 	for i in range(rects.size()):
 		var r: Rect2 = rects[i]
 		var c: Color = cols[i]
-		draw_circle(r.center, minf(r.size.x, r.size.y) * 0.5, c)
-		draw_arc(r.center, minf(r.size.x, r.size.y) * 0.5, 0, TAU, 22, Color(0.05, 0.06, 0.06, 0.7), 2.0, true)
-		txt(r.center + Vector2(0, -8), labels[i], 16 if i == 0 else 14, Color(0.95, 0.95, 0.90), 1)
+		draw_circle(r.position + r.size * 0.5, minf(r.size.x, r.size.y) * 0.5, c)
+		draw_arc(r.position + r.size * 0.5, minf(r.size.x, r.size.y) * 0.5, 0, TAU, 22, Color(0.05, 0.06, 0.06, 0.7), 2.0, true)
+		txt(r.position + r.size * 0.5 + Vector2(0, -8), labels[i], 16 if i == 0 else 14, Color(0.95, 0.95, 0.90), 1)
 
 
 func draw_buy() -> void:

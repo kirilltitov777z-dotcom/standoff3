@@ -397,8 +397,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func touch_button_rects() -> Array:
-	var W := ui.W
-	var H := ui.H
+	var W: float = ui.W
+	var H: float = ui.H
 	return [
 		Rect2(W - 190, H - 230, 130, 130),  # ОГОНЬ
 		Rect2(W - 320, H - 170, 96, 96),    # ПЕРЕЗАРЯДКА
