@@ -220,9 +220,12 @@ func buy_item(key: String) -> void:
 	elif key == "medkit":
 		player_node.health = mini(125, player_node.health + 45)
 	else:
-		var res: Resource = WeaponDatabase.get_weapon(key)
+		var res: Resource = WeaponDatabase.get_weapon("awp" if key == "awp" else key)
 		if key == "awp":
-			res = res.duplicate()
+			if res == null:
+				res = WeaponDatabase.get_weapon("ak47").duplicate()
+			else:
+				res = res.duplicate()
 			res.name = &"awp"
 			res.dammage = 95
 			res.fire_rate = 1.1
